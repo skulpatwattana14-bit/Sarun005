@@ -86,7 +86,7 @@ export default async function HistoryPage() {
   let records: Awaited<ReturnType<typeof prisma.assessment.findMany>> = [];
   try {
     records = await prisma.assessment.findMany({
-      where: { userId: user.id }
+      where: { userId: user.id },
       orderBy: { createdAt: "asc" },
     });
   } catch (error) {
