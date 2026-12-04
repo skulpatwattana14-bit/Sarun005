@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --app-bg: #f7f8f6;
+  --surface: #ffffff;
+  --surface-subtle: #f0f2ef;
+  --border-subtle: #e4e7e2;
+  --ink-primary: #111817;
+  --ink-muted: #5c6663;
+  --brand-primary: #0f766e;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-thai), "Noto Sans Thai", "Noto Looped Thai", "Leelawadee UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65; /* Thai tone marks need extra leading */
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* One visible keyboard focus style for every interactive element */
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #99e0d6;
+  color: var(--ink-primary);
+}
+
+/* Margins come from the report's own padding so they hold whatever margin setting the print dialog remembers. */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff;
+    min-height: 0;
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทดสอบ /api/risk</title>
+<style>
+  body { font-family: sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+  label { display: grid; grid-template-columns: 180px 1fr; gap: 8px; margin: 6px 0; align-items: center; }
+  input { padding: 6px; font-size: 16px; }
+  button { padding: 10px 18px; font-size: 16px; margin: 12px 8px 0 0; cursor: pointer; }
+  pre { background: #ff9306; padding: 12px; border-radius: 8px; min-height: 80px; }
+</style>
+</head>
+<body>
+<h1>ทดสอบ2222 /api/risk</h1>
+<p>แก้ค่าในช่อง แล้วกด "คำนวณ" (ดูผลเฉยๆ) หรือ "บันทึก" (เก็บลงฐานข้อมูล ดูแถวใน <code>npx prisma studio</code>)</p>
+<form id="f"></form>
+<button id="calc">คำนวณ (GET)</button>
+<button id="save">บันทึก (POST)</button>
+<pre id="out">ผลลัพธ์จะขึ้นตรงนี้</pre>
+<script>
+  // [แก้] ใส่ชื่อช่องของคุณ (ชื่อต้องตรงกับที่ readInput ใน route.ts อ่าน) และค่าตัวอย่าง
+  const FIELDS = {
+    gender: 1, age: 45, bmi: 25, sbp: 130, dbp: 85, fbs: 100,
+    cholesterol: 200, triglycerides: 150, hdl: 50, ldl: 100, smoking: 1, alcohol: 1,
+  };
+
+  const form = document.getElementById("f");
+  for (const [name, value] of Object.entries(FIELDS)) {
+    form.insertAdjacentHTML("beforeend", `<label>${name}<input name="${name}" value="${value}"></label>`);
+  }
+  const query = () => new URLSearchParams(new FormData(form)).toString();
+  const out = document.getElementById("out");
+  async function call(method) {
+    out.textContent = "กำลังส่ง...";
+    const res = await fetch("/api/risk?" + query(), { method });
+    out.textContent = res.status + " " + JSON.stringify(await res.json(), null, 2);
+  }
+  document.getElementById("calc").onclick = () => call("GET");
+  document.getElementById("save").onclick = () => call("POST");
+</script>
+</body>
+</html>

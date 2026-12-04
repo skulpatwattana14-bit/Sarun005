@@ -1,0 +1,15 @@
+# Postgres สำหรับเครื่อง dev เท่านั้น
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: local_dev_only
+      POSTGRES_DB: app
+    ports:
+      - "127.0.0.1:5432:5432"   # พอร์ตชน -> เปลี่ยนเป็น "127.0.0.1:5433:5432" และแก้ port ใน DATABASE_URL
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ตารางเก็บผลประเมิน หนึ่งแถว = การประเมินหนึ่งครั้ง
+// [แก้] วัน 2: เปลี่ยนช่องให้ตรงกับตารางข้อมูลใน assignment/day1/homework/design.md ส่วน 2 (ชนิดต้องตรงความหมาย: ใช่/ไม่ใช่ = Boolean ตัวเลือก = enum)
+// แล้วรัน npx prisma migrate dev --name <ชื่อ> ถ้าตารางมีแถวเก่าอยู่ Prisma จะไม่ยอมเพิ่มช่องบังคับ ให้รัน npx prisma migrate reset (ล้างฐานข้อมูลบนเครื่อง dev เท่านั้น)
+// (วันที่ 4 จะเพิ่ม userId ผูกกับผู้ใช้)
+enum RiskLevel {
+  LOW
+  MODERATE
+  HIGH
+}
+
+enum Gender {
+  FEMALE
+  MALE
+}
+
+enum Smoke {
+  NOSMOKE
+  SMOKE
+}
+
+enum Alcohol {
+  NOALCOHOL
+  ALCOHOL
+}
+
+model Assessment {
+  id            String        @id @default(cuid())
+  gender        Gender
+  age           Int
+  bmi           Float
+  sbp           Float
+  dbp           Float
+  fbs           Float
+  cholesterol   Float
+  triglycerides Float
+  hdl           Float
+  ldl           Float
+  smoking       Smoke
+  alcohol       Alcohol
+  zScore        Float
+  probability   Float
+  riskLevel     RiskLevel
+  modelVersion  String
+  createdAt     DateTime      @default(now())
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model User {
+  id           String               @id @default(cuid())
+  username     String               @unique
+  passwordHash String
+  consentAt    DateTime?
+  displayName  String?
+  birthDate    DateTime?
+  createdAt    DateTime             @default(now())
+  sessions     Session[]
+  assessments  Assessment[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  key       String   // "user:<username>" or "ip:<address>"
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}
+ 
