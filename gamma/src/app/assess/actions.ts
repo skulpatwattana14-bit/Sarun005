@@ -5,6 +5,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { MODEL_VERSION, predictRisk } from "@/lib/risk-model";
 import { assessmentSchema } from "@/lib/validation";
+import { requireUser } from "@/lib/session";
 
 export type FormState = {
   errors?: Partial<Record<string, string[]>>;
